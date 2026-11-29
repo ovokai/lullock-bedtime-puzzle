@@ -1,0 +1,50 @@
+/* Lullock — page shell styles. The canvas paints the whole scene;
+   this file only centres it and keeps the page quiet and dark. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #141126;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #141126;
+}
+
+#game {
+  display: block;
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+}
+
+#game:active {
+  cursor: grabbing;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.noscript {
+  position: absolute;
+  inset: auto 0 2rem 0;
+  text-align: center;
+  color: #cfc8e8;
+  font: 16px/1.5 Georgia, serif;
+}
